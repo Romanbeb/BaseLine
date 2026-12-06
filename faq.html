@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — BaseLine</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6e6e6;line-height:1.6}
+a{color:#4ade80;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#0a0e14;border-bottom:2px solid #1f6f43;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:10}
+.logo{font-size:1.5em;font-weight:800;color:#4ade80;letter-spacing:1px}
+.logo span{color:#fff}
+nav a{margin-left:16px;padding:7px 14px;border-radius:8px;color:#c9d1d9;font-weight:600}
+nav a:hover{background:#161b22;text-decoration:none}
+nav a.active{background:#1f6f43;color:#fff}
+.hero{text-align:center;padding:70px 20px 50px;background:linear-gradient(180deg,#0d1117 0%,#0f1d14 100%)}
+.hero h1{font-size:2.8em;color:#4ade80;text-shadow:0 3px 12px rgba(74,222,128,.35)}
+.hero p{color:#9aa4b2;font-size:1.15em;margin-top:12px}
+.ip-boxes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.ip-box{background:#161b22;border:1px solid #2d3b32;border-radius:12px;padding:18px 28px;min-width:300px;cursor:pointer;transition:.2s}
+.ip-box:hover{border-color:#4ade80;transform:translateY(-3px)}
+.ip-box small{color:#8b949e;display:block;margin-bottom:6px}
+.ip-box b{color:#4ade80;font-size:1.05em}
+section{max-width:1000px;margin:0 auto;padding:50px 20px}
+h2{color:#4ade80;font-size:1.9em;margin-bottom:20px;border-left:5px solid #1f6f43;padding-left:14px}
+.card{background:#161b22;border:1px solid #2d3b32;border-radius:14px;padding:24px;margin-bottom:16px}
+.card h3{color:#fff;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.btn{display:inline-block;background:#1f6f43;color:#fff !important;font-weight:700;padding:12px 26px;border-radius:10px;margin-top:10px;transition:.2s}
+.btn:hover{background:#2c9459;text-decoration:none;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:2px solid #1f6f43;color:#4ade80 !important}
+.rule{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid #21262d}
+.rule:last-child{border-bottom:none}
+.rule .num{color:#4ade80;font-weight:700;min-width:48px}
+.rule .pun{color:#fbbf24;white-space:nowrap;font-weight:600}
+.rule.warn .pun{color:#f87171}
+.note{background:#1d2b1f;border:1px solid #1f6f43;border-radius:12px;padding:18px 22px;margin:20px 0;color:#a7f3d0}
+.price-card{background:#161b22;border:2px solid #2d3b32;border-radius:16px;padding:26px;text-align:center;transition:.2s;position:relative}
+.price-card:hover{border-color:#4ade80;transform:translateY(-5px)}
+.price-card h3{color:#4ade80;font-size:1.35em}
+.price{font-size:2.2em;color:#fff;font-weight:800;margin:10px 0}
+.price small{color:#fbbf24;font-size:.45em;font-weight:600}
+.price-card ul{list-style:none;text-align:left;margin:14px 0;font-size:.92em}
+.price-card li{padding:5px 0;border-bottom:1px dashed #21262d}
+.price-card li:before{content:"✔ ";color:#4ade80}
+.discount{background:linear-gradient(90deg,#7f1d1d,#b91c1c);color:#fff;text-align:center;padding:14px;border-radius:12px;font-weight:700;font-size:1.15em;margin-bottom:26px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.93em}
+th{background:#1f6f43;color:#fff;padding:10px;text-align:left}
+td{padding:10px;border-bottom:1px solid #21262d;vertical-align:top}
+tr:hover td{background:#161b22}
+details{background:#161b22;border:1px solid #2d3b32;border-radius:10px;margin-bottom:12px;overflow:hidden}
+summary{padding:16px 20px;cursor:pointer;font-weight:700;color:#4ade80}
+details p{padding:0 20px 16px;color:#c9d1d9}
+.kit h4{color:#fbbf24;margin:8px 0}
+.kit ul{list-style:none;font-size:.9em}
+.kit li{padding:3px 0}
+.kit li:before{content:"• ";color:#4ade80}
+footer{background:#0a0e14;border-top:1px solid #21262d;text-align:center;padding:26px;color:#8b949e;font-size:.9em;margin-top:40px}
+.tag{display:inline-block;background:#1f6f43;color:#fff;font-size:.75em;padding:3px 10px;border-radius:20px;margin-left:8px;vertical-align:middle}
+@media(max-width:640px){.hero h1{font-size:2em}nav a{margin-left:6px;padding:6px 8px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⛏ Base<span>Line</span></div>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="rules.html">Правила</a>
+    <a href="donate.html">Донат</a>
+    <a class="active" href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+
+<div class="hero" style="padding:50px 20px 30px">
+  <h1 style="font-size:2.2em">❓ Частые вопросы</h1>
+</div>
+<section>
+  <details open><summary>🎮 Как зайти на сервер (Java)?</summary>
+  <p>Скопируй адрес <b>Baseline-05NC.aternos.me</b> и порт <b>61497</b>. Открой Minecraft → Сетевая игра → Добавить сервер → вставь адрес (если порт не 25565, добавь через двоеточие: <code>Baseline-05NC.aternos.me:61497</code>) → Готово.</p></details>
+
+  <details><summary>📱 Как зайти с телефона (Bedrock)?</summary>
+  <p>Открой Minecraft (Bedrock) → Играть → Серверы → Добавить сервер. Имя: любое, адрес: <b>Baseline-05NC.aternos.me</b>, порт: <b>19132</b>. Сохрани и заходи!</p></details>
+
+  <details><summary>💎 Как купить привилегию?</summary>
+  <p>Выбери тариф на странице <a href="donate.html">Донат</a> → оплати по ссылке на перевод → напиши админу в Telegram <a href="https://t.me/BaseLinne">t.me/BaseLinne</a> свой ник и что оплатил. Выдаём в течение 10–15 минут.</p></details>
+
+  <details><summary>⏰ Как часто можно брать кит?</summary>
+  <p>Стартовый кит доступен всем раз в 12 часов. Киты привилегий: VIP — раз в сутки, PREMIUM — раз в 2 суток, ELITE — раз в 3, LEGEND — раз в 4, MYTHIC — раз в 5, KING — раз в неделю (плюс все нижние киты).</p></details>
+
+  <details><summary>🔒 Как защитить свою постройку?</summary>
+  <p>Запривай территорию регионом! Игрокам доступен 1 регион до 25 000 блоков, MYTHIC и KING — без лимита. Сундуки и постройки без региона считаются общими — претензии не принимаются. Как приватить — спроси в чате, подскажем.</p></details>
+
+  <details><summary>🚫 Меня забанили, что делать?</summary>
+  <p>Считаешь бан несправедливым — напиши админу в личку в Telegram с указанием ника и причины бана. Оскорблять админа не стоит — срок могут увеличить (см. правила, п. 3.1).</p></details>
+
+  <details><summary>🏠 Сколько домов можно поставить?</summary>
+  <p>Игрок — 3 дома, VIP — 4, PREMIUM — 5, ELITE — 6, LEGEND — 8, MYTHIC и KING — без лимита. Команды: /sethome, /home, /delhome.</p></details>
+
+  <details><summary>🎁 Что даёт донат кроме команд?</summary>
+  <p>Цветной ник и цвет в чате (с LEGEND), свои варпы (KING — 5 штук), мощные киты с зачарованиями, ускорение и полёт на высоких рангах. Всё перечислено на странице <a href="donate.html">Донат</a>.</p></details>
+</section>
+
+
+<footer>
+  © 2026 BaseLine • Не является официальным продуктом Mojang/Microsoft<br>
+  Telegram: <a href="https://t.me/BaseLinne">t.me/BaseLinne</a>
+</footer>
+
+</body>
+</html>

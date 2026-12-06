@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Донат — BaseLine</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6e6e6;line-height:1.6}
+a{color:#4ade80;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#0a0e14;border-bottom:2px solid #1f6f43;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:10}
+.logo{font-size:1.5em;font-weight:800;color:#4ade80;letter-spacing:1px}
+.logo span{color:#fff}
+nav a{margin-left:16px;padding:7px 14px;border-radius:8px;color:#c9d1d9;font-weight:600}
+nav a:hover{background:#161b22;text-decoration:none}
+nav a.active{background:#1f6f43;color:#fff}
+.hero{text-align:center;padding:70px 20px 50px;background:linear-gradient(180deg,#0d1117 0%,#0f1d14 100%)}
+.hero h1{font-size:2.8em;color:#4ade80;text-shadow:0 3px 12px rgba(74,222,128,.35)}
+.hero p{color:#9aa4b2;font-size:1.15em;margin-top:12px}
+.ip-boxes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.ip-box{background:#161b22;border:1px solid #2d3b32;border-radius:12px;padding:18px 28px;min-width:300px;cursor:pointer;transition:.2s}
+.ip-box:hover{border-color:#4ade80;transform:translateY(-3px)}
+.ip-box small{color:#8b949e;display:block;margin-bottom:6px}
+.ip-box b{color:#4ade80;font-size:1.05em}
+section{max-width:1000px;margin:0 auto;padding:50px 20px}
+h2{color:#4ade80;font-size:1.9em;margin-bottom:20px;border-left:5px solid #1f6f43;padding-left:14px}
+.card{background:#161b22;border:1px solid #2d3b32;border-radius:14px;padding:24px;margin-bottom:16px}
+.card h3{color:#fff;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.btn{display:inline-block;background:#1f6f43;color:#fff !important;font-weight:700;padding:12px 26px;border-radius:10px;margin-top:10px;transition:.2s}
+.btn:hover{background:#2c9459;text-decoration:none;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:2px solid #1f6f43;color:#4ade80 !important}
+.rule{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid #21262d}
+.rule:last-child{border-bottom:none}
+.rule .num{color:#4ade80;font-weight:700;min-width:48px}
+.rule .pun{color:#fbbf24;white-space:nowrap;font-weight:600}
+.rule.warn .pun{color:#f87171}
+.note{background:#1d2b1f;border:1px solid #1f6f43;border-radius:12px;padding:18px 22px;margin:20px 0;color:#a7f3d0}
+.price-card{background:#161b22;border:2px solid #2d3b32;border-radius:16px;padding:26px;text-align:center;transition:.2s;position:relative}
+.price-card:hover{border-color:#4ade80;transform:translateY(-5px)}
+.price-card h3{color:#4ade80;font-size:1.35em}
+.price{font-size:2.2em;color:#fff;font-weight:800;margin:10px 0}
+.price small{color:#fbbf24;font-size:.45em;font-weight:600}
+.price-card ul{list-style:none;text-align:left;margin:14px 0;font-size:.92em}
+.price-card li{padding:5px 0;border-bottom:1px dashed #21262d}
+.price-card li:before{content:"✔ ";color:#4ade80}
+.discount{background:linear-gradient(90deg,#7f1d1d,#b91c1c);color:#fff;text-align:center;padding:14px;border-radius:12px;font-weight:700;font-size:1.15em;margin-bottom:26px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.93em}
+th{background:#1f6f43;color:#fff;padding:10px;text-align:left}
+td{padding:10px;border-bottom:1px solid #21262d;vertical-align:top}
+tr:hover td{background:#161b22}
+details{background:#161b22;border:1px solid #2d3b32;border-radius:10px;margin-bottom:12px;overflow:hidden}
+summary{padding:16px 20px;cursor:pointer;font-weight:700;color:#4ade80}
+details p{padding:0 20px 16px;color:#c9d1d9}
+.kit h4{color:#fbbf24;margin:8px 0}
+.kit ul{list-style:none;font-size:.9em}
+.kit li{padding:3px 0}
+.kit li:before{content:"• ";color:#4ade80}
+footer{background:#0a0e14;border-top:1px solid #21262d;text-align:center;padding:26px;color:#8b949e;font-size:.9em;margin-top:40px}
+.tag{display:inline-block;background:#1f6f43;color:#fff;font-size:.75em;padding:3px 10px;border-radius:20px;margin-left:8px;vertical-align:middle}
+@media(max-width:640px){.hero h1{font-size:2em}nav a{margin-left:6px;padding:6px 8px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⛏ Base<span>Line</span></div>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="rules.html">Правила</a>
+    <a class="active" href="donate.html">Донат</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+
+<div class="hero" style="padding:50px 20px 30px">
+  <h1 style="font-size:2.2em">💎 Привилегии</h1>
+  <p>Поддержи сервер и получи крутые плюшки!</p>
+</div>
+<section>
+  <div class="discount">🎄 НОВОГОДНЯЯ СКИДКА 25% на все привилегии! 🎄</div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class='price-card'><h3>VIP</h3><div class='price'>10 ₽ <small>с учётом скидки — меньше!</small></div><ul><li>Всё от Игрока</li><li>/feed — наесться</li><li>/heal — вылечиться</li><li>/skull — голова игрока</li><li>Цвет в ЛС</li><li>4 дома</li><li>Кит VIP раз в сутки</li></ul><a class='btn' href='https://www.tbank-online.com/rm/r_GhuHhUUkWc.rVJibcfGwS/2NsdO11374'>Купить</a></div>
+<div class='price-card'><h3>PREMIUM</h3><div class='price'>25 ₽ <small>с учётом скидки — меньше!</small></div><ul><li>Всё от VIP</li><li>/day /night — личная смена времени</li><li>/craft — верстак на ходу</li><li>/sun /rain — личная погода</li><li>5 домов</li><li>Кит PREMIUM раз в 2 суток</li></ul><a class='btn' href='https://www.tbank-online.com/rm/r_GhuHhUUkWc.rVJibcfGwS/2NsdO11374'>Купить</a></div>
+<div class='price-card'><h3>ELITE</h3><div class='price'>50 ₽ <small>с учётом скидки — меньше!</small></div><ul><li>Всё от PREMIUM</li><li>/hat — предмет на голову</li><li>/near — кто рядом</li><li>/back — вернуться на место смерти</li><li>/itemname — переименовать предмет</li><li>6 домов</li><li>Кит ELITE раз в 3 суток</li></ul><a class='btn' href='https://www.tbank-online.com/rm/r_GhuHhUUkWc.rVJibcfGwS/2NsdO11374'>Купить</a></div>
+<div class='price-card'><h3>LEGEND</h3><div class='price'>100 ₽ <small>с учётом скидки — меньше!</small></div><ul><li>Всё от ELITE</li><li>Цветной ник /nick</li><li>Цвет в чате</li><li>/enderchest — эндер-сундук где угодно</li><li>/mute /unmute — мут нарушителей</li><li>/announce — объявление на весь сервер</li><li>8 домов</li><li>Кит LEGEND раз в 4 суток</li></ul><a class='btn' href='https://www.tbank-online.com/rm/r_GhuHhUUkWc.rVJibcfGwS/2NsdO11374'>Купить</a></div>
+<div class='price-card'><h3>MYTHIC</h3><div class='price'>175 ₽ <small>с учётом скидки — меньше!</small></div><ul><li>Всё от LEGEND</li><li>/repair all — починить всю экипировку</li><li>/speed — ускорение</li><li>Дома и регионы без лимита</li><li>Кит MYTHIC раз в 5 суток</li></ul><a class='btn' href='https://www.tbank-online.com/rm/r_GhuHhUUkWc.rVJibcfGwS/2NsdO11374'>Купить</a></div>
+<div class='price-card'><h3>KING</h3><div class='price'>300 ₽ <small>с учётом скидки — меньше!</small></div><ul><li>Всё от MYTHIC</li><li>/fly — полёт</li><li>/ban /unban</li><li>5 варпов</li><li>Кит KING раз в неделю + все нижние киты</li></ul><a class='btn' href='https://www.tbank-online.com/rm/r_GhuHhUUkWc.rVJibcfGwS/2NsdO11374'>Купить</a></div>
+
+  </div>
+  <div class="note" style="margin-top:26px">
+    <b>💳 Как оплатить:</b><br>
+    1. Выбери привилегию и нажми «Купить».<br>
+    2. Оплати по <a href="https://www.tbank-online.com/rm/r_GhuHhUUkWc.rVJibcfGwS/2NsdO11374">ссылке на перевод (T-Bank)</a>.<br>
+    3. Напиши админу в Telegram <a href="https://t.me/BaseLinne">t.me/BaseLinne</a> — свой ник и что оплатил.<br>
+    4. Привилегия выдаётся в течение 10–15 минут.
+  </div>
+</section>
+
+<section>
+  <h2>Команды по рангам</h2>
+  <div class="card" style="overflow-x:auto">
+  <table>
+    <tr><th>Ранг</th><th>Цена</th><th>Команды и фишки</th></tr>
+    <tr><td><b>Игрок</b></td><td>бесплатно</td><td>3 дома, 1 регион до 25к блоков, стартовый кит раз в 12 часов</td></tr>
+    <tr><td><b>VIP</b></td><td>10 ₽</td><td>/feed, /heal, /skull, цвет в ЛС, 4 дома, кит VIP раз в сутки</td></tr>
+    <tr><td><b>PREMIUM</b></td><td>25 ₽</td><td>Всё от VIP: /day /night, /craft, /sun /rain, 5 домов, кит раз в 2 дня</td></tr>
+    <tr><td><b>ELITE</b></td><td>50 ₽</td><td>Всё от PREMIUM: /hat, /near, /back, /itemname, 6 домов, кит раз в 3 дня</td></tr>
+    <tr><td><b>LEGEND</b></td><td>100 ₽</td><td>Всё от ELITE: /nick, цвет в чате, /enderchest, /mute /unmute, /announce, 8 домов, кит раз в 4 дня</td></tr>
+    <tr><td><b>MYTHIC</b></td><td>175 ₽</td><td>Всё от LEGEND: /repair all, /speed, дома и регионы без лимита, кит раз в 5 дней</td></tr>
+    <tr><td><b>KING</b></td><td>300 ₽</td><td>Всё от MYTHIC: /fly, /ban /unban, 5 варпов, кит раз в неделю + все нижние киты</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Содержимое китов</h2>
+  <div class='card kit'><h4>🎒 Стартовый <span class='tag'>каждые 12 часов</span></h4><ul><li>Железный меч, кирка и топор</li><li>Полный железный сет брони</li><li>Стейк × 32</li><li>Факелы × 64</li><li>Золотые яблоки × 2</li></ul></div>
+<div class='card kit'><h4>⭐ VIP <span class='tag'>раз в сутки</span></h4><ul><li>Алмазный меч — Острота IV, Прочность III</li><li>Железный сет — Защита II, Прочность III</li><li>Жареный лосось × 32</li><li>Золотые яблоки × 8</li><li>Бутылочки опыта × 16</li><li>Стрелы × 64</li></ul></div>
+<div class='card kit'><h4>💠 PREMIUM <span class='tag'>раз в 2 суток</span></h4><ul><li>Алмазный меч — Острота V, Заговор огня II, Прочность III</li><li>Алмазный сет — Защита III, Прочность III</li><li>Алмазная кирка — Эффективность IV</li><li>Лук — Сила IV, Бесконечность</li><li>Золотые яблоки × 16</li><li>Бутылочки опыта × 32</li></ul></div>
+<div class='card kit'><h4>🔷 ELITE <span class='tag'>раз в 3 суток</span></h4><ul><li>Алмазный меч — Острота V, Заговор огня II, Добыча III</li><li>Алмазный сет — Защита IV; ботинки с Невесомостью IV</li><li>Лук — Сила V, Пламя, Бесконечность</li><li>Золотые яблоки × 32</li><li>Жемчуг Края × 16</li><li>Алмазы × 16</li></ul></div>
+<div class='card kit'><h4>🏆 LEGEND <span class='tag'>раз в 4 суток</span></h4><ul><li>Незеритовый меч — Острота V, Заговор огня II, Добыча III, Починка</li><li>Полный незеритовый сет — Защита IV, Починка; ботинки с Невесомостью IV</li><li>Тотем бессмертия × 2</li><li>Зачарованные яблоки × 4</li><li>Бутылочки опыта × 128</li><li>Жемчуг Края × 32</li></ul></div>
+<div class='card kit'><h4>🌟 MYTHIC <span class='tag'>раз в 5 суток</span></h4><ul><li>Незеритовый меч — полный набор чар с Починкой</li><li>Незеритовый сет — Защита IV, Подводность, Стремительный прыжок III, Невесомость IV, Ходьба по воде III, Скорость души III</li><li>Лук — Сила V, Пламя, Бесконечность</li><li>Трезубец — Шипение V, Верность III, Громовержец</li><li>Тотемы × 4</li><li>Зачарованные яблоки × 8</li><li>Бутылочки опыта × 256</li><li>Маяк</li></ul></div>
+<div class='card kit'><h4>👑 KING <span class='tag'>раз в неделю</span></h4><ul><li>Всё топовое: незеритовый сет (Шипы III) с макс. чарами</li><li>Меч и кирка с максимальными чарами (Удача III!)</li><li>Булава — Плотность V, Пробой IV, Вихревой рывок III</li><li>Элитры + фейерверки × 64</li><li>Тотемы × 8, зачарованные яблоки × 16</li><li>Бутылочки опыта × 512</li><li>Маяк, незеритовые слитки × 8</li></ul></div>
+
+</section>
+
+
+<footer>
+  © 2026 BaseLine • Не является официальным продуктом Mojang/Microsoft<br>
+  Telegram: <a href="https://t.me/BaseLinne">t.me/BaseLinne</a>
+</footer>
+
+</body>
+</html>
